@@ -1,0 +1,4 @@
+<!doctype html><title>Drop only</title><h1>Resume</h1>
+<div class="resume-dropzone" style="border:2px dashed #999;padding:40px">Drag your resume here</div><p id="out">none</p>
+<script>const z=document.querySelector('.resume-dropzone');z.addEventListener('dragover',e=>e.preventDefault());
+z.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];out.textContent=f?.name+'|'+f?.size})</script>

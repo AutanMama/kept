@@ -1,0 +1,4 @@
+<!doctype html><title>Hidden input dropzone</title><h1>Resume</h1>
+<label class="dz" style="display:block;border:2px dashed #999;padding:40px">Click to upload
+<input type="file" accept="application/pdf" style="display:none" id="f"></label><p id="out">none</p>
+<script>f.addEventListener('change',e=>out.textContent=e.target.files[0]?.name+'|'+e.target.files[0]?.size)</script>

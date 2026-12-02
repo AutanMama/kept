@@ -1,0 +1,116 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16181b;--paper:#fff;--surface:#f2f3f5;--line:#dcdfe4;--muted:#5d636b;--stamp:#d9381e;--stamp-soft:#fbe9e5;
+--d-bg:#121417;--d-surface:#1b1e22;--d-line:#2c3036;--d-ink:#edeef0;--d-muted:#9aa1aa;--d-stamp:#ff5a3c}
+*{margin:0;box-sizing:border-box}
+body{width:1600px;background:var(--surface);font-family:"IBM Plex Sans",sans-serif;color:var(--ink);padding:72px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.label{font:500 13px "IBM Plex Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:36px}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:28px;margin-bottom:40px}
+.word{display:flex;align-items:center;gap:16px;font-weight:700;font-size:72px;letter-spacing:-.03em;line-height:1}
+.stamp{display:inline-grid;place-items:center;border:2.5px solid var(--stamp);color:var(--stamp);border-radius:4px;font:600 22px "IBM Plex Mono";padding:6px 10px;line-height:1}
+.tag{font-size:22px;color:var(--muted);max-width:520px;text-align:right;line-height:1.4}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sw div{border:1px solid var(--line);border-radius:4px;overflow:hidden;font-size:13px}
+.sw i{display:block;height:72px}
+.sw p{padding:10px 12px;line-height:1.35}.sw b{display:block;font-weight:600}
+.sw .mono{color:var(--muted);font-size:12px}
+.type p{border-top:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.type small{font:12px "IBM Plex Mono";color:var(--muted);white-space:nowrap}
+/* popup */
+.pop{width:360px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper);box-shadow:0 18px 40px -18px #16181b40;font-size:14px}
+.pop.dark{background:var(--d-bg);border-color:var(--d-line);color:var(--d-ink)}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dark .ph,.dark .row,.dark .cv{border-color:var(--d-line)}
+.ph .w{font-weight:700;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.ph .stamp{font-size:11px;border-width:1.5px;padding:3px 5px}
+.cv{padding:16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.doc{width:36px;height:44px;border:1.5px solid currentColor;border-radius:3px;position:relative;flex-shrink:0}
+.doc::after{content:"";position:absolute;left:7px;right:7px;top:10px;height:14px;background:repeating-linear-gradient(currentColor 0 1.5px,transparent 1.5px 5px);opacity:.5}
+.cv b{display:block;font-weight:600}.cv span{font:12px "IBM Plex Mono";color:var(--muted)}
+.dark .cv span,.dark .row small{color:var(--d-muted)}
+.sec{font:500 11px "IBM Plex Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:14px 16px 6px}
+.dark .sec{color:var(--d-muted)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
+.row b{font-weight:500}.row small{display:block;font:12px "IBM Plex Mono";color:var(--muted);margin-top:2px}
+.ok{font:500 12px "IBM Plex Mono";display:flex;align-items:center;gap:6px}
+.btn{font:600 13px "IBM Plex Sans";background:var(--stamp);color:#fff;border:0;border-radius:4px;padding:7px 11px}
+.dark .btn{background:var(--d-stamp);color:#16181b}
+.ghost{font:600 13px "IBM Plex Sans";border:1px solid var(--line);border-radius:4px;padding:6px 10px;color:var(--ink);background:none}
+.dark .ghost{border-color:var(--d-line);color:var(--d-ink)}
+.row small.behind{color:var(--stamp)}.dark .row small.behind{color:var(--d-stamp)}.type p.label{border:0;padding:0;display:block}
+.pf{padding:12px 16px;border-top:1px solid var(--line);font:12px "IBM Plex Mono";color:var(--muted)}
+.dark .pf{border-color:var(--d-line);color:var(--d-muted)}
+ul.rules{list-style:none;padding:0;font-size:15px;line-height:1.5}
+ul.rules li{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:110px 1fr;gap:12px}
+ul.rules li b{font:500 12px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+</style></head><body>
+<header>
+ <div><p class="label">Brand board · v1 · draft</p><div class="word">Kept <span class="stamp">v12</span></div></div>
+ <p class="tag">Update your CV once. Kept shows which job sites still have an old copy, and gets the new one in with one click.</p>
+</header>
+<div class="grid">
+ <div class="card">
+  <p class="label">Colour · light</p>
+  <div class="sw">
+   <div><i style="background:#16181b"></i><p><b>Ink</b><span class="mono">#16181B</span><br>Text, borders that matter</p></div>
+   <div><i style="background:#fff"></i><p><b>Paper</b><span class="mono">#FFFFFF</span><br>Popup and cards</p></div>
+   <div><i style="background:#f2f3f5"></i><p><b>Surface</b><span class="mono">#F2F3F5</span><br>Page behind cards</p></div>
+   <div><i style="background:#d9381e"></i><p><b>Stamp</b><span class="mono">#D9381E</span><br>The one accent. Out-of-date and the main action</p></div>
+   <div><i style="background:#dcdfe4"></i><p><b>Line</b><span class="mono">#DCDFE4</span><br>Dividers</p></div>
+   <div><i style="background:#5d636b"></i><p><b>Muted</b><span class="mono">#5D636B</span><br>Dates, versions, hints</p></div>
+   <div><i style="background:#fbe9e5"></i><p><b>Stamp soft</b><span class="mono">#FBE9E5</span><br>Behind rows on hover</p></div>
+   <div><i style="background:#9a1b0e"></i><p><b>Error</b><span class="mono">#9A1B0E</span><br>Always with an icon and words</p></div>
+  </div>
+  <p class="label" style="margin-top:28px">Colour · dark</p>
+  <div class="sw">
+   <div><i style="background:#121417"></i><p><b>Bg</b><span class="mono">#121417</span></p></div>
+   <div><i style="background:#1b1e22"></i><p><b>Surface</b><span class="mono">#1B1E22</span></p></div>
+   <div><i style="background:#edeef0"></i><p><b>Ink</b><span class="mono">#EDEEF0</span></p></div>
+   <div><i style="background:#ff5a3c"></i><p><b>Stamp</b><span class="mono">#FF5A3C</span></p></div>
+  </div>
+ </div>
+ <div class="card type">
+  <p class="label">Type · IBM Plex Sans + IBM Plex Mono (one family)</p>
+  <p><span style="font-size:40px;font-weight:700;letter-spacing:-.03em">Your CV is behind on 2 sites</span><small>Title · 700</small></p>
+  <p><span style="font-size:20px;font-weight:600">Mercor has version 9</span><small>Heading · 600</small></p>
+  <p><span style="font-size:15px">Open the upload page and Kept puts your latest CV in the box. You press save.</span><small>Body · 400 · 14–15px</small></p>
+  <p><span class="mono" style="font-size:13px">v12 · updated 02 Dec 2026 · 214 KB</span><small>Mono · versions, dates, sizes</small></p>
+  <p class="label" style="margin-top:28px">Rules</p>
+  <ul class="rules">
+   <li><b>Accent</b>Stamp red is used for one thing: what needs your attention. Never for decoration.</li>
+   <li><b>Shape</b>4px corners, 1px lines, no gradients, no glass, no floating blobs.</li>
+   <li><b>Words</b>Short and plain. "Behind by 3 versions", not "Sync status: outdated".</li>
+   <li><b>Numbers</b>Every version, date and size is in mono, like a document stamp.</li>
+   <li><b>Text</b>Nothing smaller than 12px.</li>
+  </ul>
+ </div>
+</div>
+<div class="card" style="margin-top:28px;display:flex;gap:40px;align-items:flex-start">
+ <div style="flex:1"><p class="label">The popup · light and dark</p>
+  <p style="font-size:17px;line-height:1.55;max-width:470px">The idea that makes Kept different: every CV you save gets a version number, and Kept remembers which version each site has. One look tells you where you're behind.</p></div>
+ <div class="pop">
+  <div class="ph"><span class="w">Kept</span><button class="ghost">Settings</button></div>
+  <div class="cv"><span class="doc"></span><div><b>Zulkiflu-Garba-CV.pdf</b><span>v12 · saved 02 Dec</span></div><span class="stamp" style="margin-left:auto;font-size:12px;padding:4px 6px">v12</span></div>
+  <p class="sec">Your sites · 2 behind</p>
+  <div class="row"><div><b>Mercor</b><small class="behind">has v9 · 3 behind</small></div><button class="btn">Update</button></div>
+  <div class="row"><div><b>Upwork</b><small class="behind">has v11 · 1 behind</small></div><button class="btn">Update</button></div>
+  <div class="row"><div><b>Wellfound</b><small>has v12</small></div><span class="ok">✓ Current</span></div>
+  <div class="row"><div><b>micro1</b><small>has v12</small></div><span class="ok">✓ Current</span></div>
+  <p class="pf">Nothing leaves your browser.</p>
+ </div>
+ <div class="pop dark">
+  <div class="ph"><span class="w">Kept</span><button class="ghost">Settings</button></div>
+  <div class="cv"><span class="doc"></span><div><b>Zulkiflu-Garba-CV.pdf</b><span>v12 · saved 02 Dec</span></div><span class="stamp" style="margin-left:auto;font-size:12px;padding:4px 6px;border-color:var(--d-stamp);color:var(--d-stamp)">v12</span></div>
+  <p class="sec">Your sites · 2 behind</p>
+  <div class="row"><div><b>Mercor</b><small class="behind">has v9 · 3 behind</small></div><button class="btn">Update</button></div>
+  <div class="row"><div><b>Upwork</b><small class="behind">has v11 · 1 behind</small></div><button class="btn">Update</button></div>
+  <div class="row"><div><b>Wellfound</b><small>has v12</small></div><span class="ok">✓ Current</span></div>
+  <div class="row"><div><b>micro1</b><small>has v12</small></div><span class="ok">✓ Current</span></div>
+  <p class="pf">Nothing leaves your browser.</p>
+ </div>
+</div>
+</body></html>

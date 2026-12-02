@@ -1,0 +1,8 @@
+/* The upload page is a full tab, not the 360px popup. */
+html,
+body {
+  width: auto;
+  max-height: none;
+  min-height: 100vh;
+  background: var(--surface);
+}

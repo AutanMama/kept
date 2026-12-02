@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-sans/latin-700.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
+/*
+  Brand tokens (see brand/BRAND.md). Ink and paper, one accent: stamp red.
+  Stamp only marks what needs attention and the main action.
+*/
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-stamp: var(--stamp);
+  --color-stamp-soft: var(--stamp-soft);
+  --color-on-stamp: var(--on-stamp);
+  --color-error: var(--error);
+
+  --radius-sm: 4px;
+}
+
+:root {
+  --ink: #16181b;
+  --paper: #ffffff;
+  --surface: #f2f3f5;
+  --line: #dcdfe4;
+  --muted: #5d636b;
+  --stamp: #d9381e;
+  --stamp-soft: #fbe9e5;
+  --on-stamp: #ffffff;
+  --error: #9a1b0e;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #edeef0;
+    --paper: #121417;
+    --surface: #1b1e22;
+    --line: #2c3036;
+    --muted: #9aa1aa;
+    --stamp: #ff5a3c;
+    --stamp-soft: #2a1714;
+    --on-stamp: #16181b;
+    --error: #ff8a76;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    width: 360px;
+    min-height: 200px;
+    max-height: 600px;
+    margin: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--stamp);
+    outline-offset: 2px;
+  }
+}
