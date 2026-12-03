@@ -13,7 +13,9 @@ export function Stamp({ v, muted = false, small = false }: { v: number; muted?: 
   );
 }
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "stamp" | "ghost" | "plain" | "danger" | "danger-plain" };
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: "stamp" | "ghost" | "plain" | "danger" | "danger-plain";
+};
 
 export function Button({ variant = "ghost", className = "", ...props }: ButtonProps) {
   const look = {
@@ -33,7 +35,9 @@ export function Button({ variant = "ghost", className = "", ...props }: ButtonPr
 }
 
 export function SectionLabel({ children }: { children: ReactNode }) {
-  return <p className="px-4 pt-4 pb-2 font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">{children}</p>;
+  return (
+    <p className="px-4 pt-4 pb-2 font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">{children}</p>
+  );
 }
 
 export function Header({ left, right }: { left: ReactNode; right?: ReactNode }) {

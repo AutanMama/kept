@@ -17,6 +17,44 @@ fails=[]
 def check(cond,msg):
     print(("PASS " if cond else "FAIL ")+msg); 
     if not cond: fails.append(msg)
+def update_all(p):
+    """Update all: five sites behind, three real upload boxes, one page without one, one site with no access."""
+    ctx=p.chromium.launch_persistent_context(tempfile.mkdtemp(),channel="chromium",headless=True,
+        args=[f"--disable-extensions-except={EXT}",f"--load-extension={EXT}"],viewport={"width":360,"height":600},device_scale_factor=2)
+    ctx.add_init_script(STUB)
+    pg=ctx.new_page(); pg.goto("chrome://extensions")
+    eid=pg.evaluate("document.querySelector('extensions-manager').shadowRoot.querySelector('extensions-item-list').shadowRoot.querySelector('extensions-item').id")
+    base=f"chrome-extension://{eid}"; pg.close()
+    up=ctx.new_page(); up.goto(base+"/upload.html"); up.locator("input[type=file]").set_input_files(CV1)
+    expect(up.get_by_text("Saved as version 1")).to_be_visible()
+    up.evaluate("""async()=>{const L='http://localhost:8765/';const mk=(id,name,url,host)=>({id,name,url,host,version:0,updatedAt:null});
+      await chrome.storage.local.set({sites:[mk('a','Plain',L+'plain.html','localhost'),mk('b','Hidden',L+'hidden.html','localhost'),
+        mk('c','Drop only',L+'droponly.html','localhost'),mk('d','No box',L+'nobox.html','localhost'),
+        mk('e','Elsewhere','https://example.com/cv','example.com')]})}""")
+    up.close()
+    errors=[]
+    pp=ctx.new_page(); pp.on("pageerror",lambda e:errors.append(str(e))); pp.goto(base+"/popup.html"); pp.wait_for_timeout(400)
+    pp.get_by_role("button",name="Update all 5").click()
+    expect(pp.get_by_text("Putting v1 in")).to_be_visible(); pp.screenshot(path=f"{SHOTS}/run-1-working.png",full_page=True)
+    expect(pp.get_by_text("Update to v1")).to_be_visible(timeout=40000); pp.wait_for_timeout(300)
+    pp.screenshot(path=f"{SHOTS}/run-2-done.png",full_page=True)
+    tabs={pg.url.rsplit('/',1)[-1]:pg for pg in ctx.pages if "localhost:8765" in pg.url}
+    for name in ["plain.html","hidden.html","droponly.html"]:
+        check(name in tabs and tabs[name].locator("#out").inner_text()==f"Test-CV.pdf|{SIZE1}",f"update all: {name} received file")
+    check("nobox.html" in tabs,"update all: no-box site was opened")
+    check(not any("example.com" in pg.url for pg in ctx.pages),"update all: site without access not opened")
+    check(pp.get_by_text("is in the box").count()==3,"update all: 3 in the box")
+    check(pp.get_by_text("no upload box found").count()==1,"update all: no-box reported")
+    check(pp.get_by_role("button",name="Allow").count()==1,"update all: no-access offers Allow")
+    pp.get_by_role("button",name="I saved all 3").click(); pp.wait_for_timeout(300)
+    check(pp.get_by_text("saved v1").count()==3,"update all: 3 marked saved")
+    pp.screenshot(path=f"{SHOTS}/run-3-saved.png",full_page=True)
+    pp.get_by_role("button",name="Close").click(); pp.wait_for_timeout(200)
+    pp.wait_for_timeout(100); check(pp.get_by_text("2 behind").count()==1,"update all: 2 still behind after closing panel")
+    pp.screenshot(path=f"{SHOTS}/run-4-home.png",full_page=True)
+    check(not errors,f"update all: no page errors {errors}")
+    ctx.close()
+
 try:
   with sync_playwright() as p:
     for scheme in ["light","dark"]:
@@ -72,6 +110,7 @@ try:
       pp.wait_for_timeout(400); check(pp.get_by_text("Upwork").count()==0,"site removed"); shot(pp,"15-after-remove")
       check(not errors,f"no page errors {errors}")
       ctx.close()
+    update_all(p)
 finally:
   srv.terminate()
 print("FAILS:",fails)

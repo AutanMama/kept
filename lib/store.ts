@@ -22,12 +22,21 @@ export type Site = {
   updatedAt: number | null;
 };
 
-/** Set when Kept has put a file into a page and is waiting for the user to save it there. */
-export type Pending = { siteId: string; v: number; at: number };
+/**
+ * Sites where Kept has put a version into the upload box and is waiting for the
+ * user to save it there. siteId -> version.
+ */
+export type Waiting = Record<string, number>;
+
+/** One site in an "Update all" run. */
+export type RunState = "opening" | "in-box" | "no-box" | "no-access" | "blocked";
+export type RunItem = { siteId: string; state: RunState; tabId?: number };
+export type Run = { v: number; startedAt: number; items: RunItem[] };
 
 export const versionsItem = storage.defineItem<CvVersion[]>("local:versions", { fallback: [] });
 export const sitesItem = storage.defineItem<Site[]>("local:sites", { fallback: [] });
-export const pendingItem = storage.defineItem<Pending | null>("local:pending", { fallback: null });
+export const waitingItem = storage.defineItem<Waiting>("local:waiting", { fallback: {} });
+export const runItem = storage.defineItem<Run | null>("local:run", { fallback: null });
 
 // Older files are dropped to save space. Their record stays in the history.
 const FILES_TO_KEEP = 5;
@@ -73,10 +82,17 @@ export async function updateSite(id: string, patch: Partial<Site>) {
 
 export async function removeSite(id: string) {
   await sitesItem.setValue((await sitesItem.getValue()).filter((s) => s.id !== id));
+  await setWaiting(id, null);
 }
 
-export function markSaved(id: string, v: number) {
-  return updateSite(id, { version: v, updatedAt: Date.now() });
+export async function markSaved(id: string, v: number) {
+  await updateSite(id, { version: v, updatedAt: Date.now() });
+  await setWaiting(id, null);
+}
+
+export async function setWaiting(id: string, v: number | null) {
+  const { [id]: _, ...rest } = await waitingItem.getValue();
+  await waitingItem.setValue(v === null ? rest : { ...rest, [id]: v });
 }
 
 /** The site that matches a page address, if the user has added it. */

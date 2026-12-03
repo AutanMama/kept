@@ -38,7 +38,11 @@ export default function History({ versions, onBack }: { versions: CvVersion[]; o
               </p>
             </div>
             {kept.has(cv.v) ? (
-              <button type="button" onClick={() => download(cv)} className="text-[13px] font-semibold underline-offset-2 hover:underline">
+              <button
+                type="button"
+                onClick={() => download(cv)}
+                className="text-[13px] font-semibold underline-offset-2 hover:underline"
+              >
                 Download
               </button>
             ) : (
@@ -47,7 +51,9 @@ export default function History({ versions, onBack }: { versions: CvVersion[]; o
           </li>
         ))}
       </ul>
-      <p className="px-4 py-3 text-xs leading-snug text-muted">Kept stores the last 5 files. Older versions keep their record.</p>
+      <p className="px-4 py-3 text-xs leading-snug text-muted">
+        Kept stores the last 5 files. Older versions keep their record.
+      </p>
     </>
   );
 }

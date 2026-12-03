@@ -18,13 +18,16 @@ Kept gives every CV you save a version number. For each site you add, it remembe
 
 1. **Save your CV.** It becomes v1. Next time you change it, save it again and it becomes v2.
 2. **Add your sites.** Open the page where a site asks for your CV, click Kept, and add it.
-3. **Update.** When a site is behind, open its upload page and click **Put v2 in this page**. Kept finds the upload box and puts your file in it, the same as if you had picked it yourself.
-4. **Save on the site, then tell Kept.** Kept never presses save for you. Once you've saved it on the site, click **I saved it** and the site is marked current.
+3. **Update all.** Click **Update all** and Kept opens every site that's behind in a background tab, waits for the page, finds the upload box and puts your new CV in it, the same as if you had picked the file yourself.
+4. **Check and save.** Some sites save straight away. On the others, press save. Then click **I saved all** and those sites are marked current.
+
+You can also do one site at a time: open its upload page, click Kept and choose **Put v2 in this page**.
 
 ## Privacy
 
 - Your CV stays in your browser's storage. Nothing is sent anywhere, and there's no account.
-- Kept has no access to any website on its own. It uses `activeTab`, so it can only touch the page you're on, and only when you click it.
+- Kept asks for access one site at a time, only for the sites you add, so Update all can work on them. It never asks for access to every website.
+- Without that access, it uses `activeTab`: it can only touch the page you're on, and only when you click it.
 - It never logs in, never stores passwords and never submits forms.
 
 ## Run it locally
@@ -47,7 +50,9 @@ pip install playwright && playwright install chromium
 npm run test:e2e
 ```
 
-The test build (`--mode e2e`) is the only one with access to `localhost`. The production build has no host permissions.
+It also runs **Update all** across five sites: three with working upload boxes, one page without an upload box, and one site Kept isn't allowed on.
+
+The test build (`--mode e2e`) is the only one with access to `localhost`. The production build starts with no host access at all.
 
 ## Built with
 

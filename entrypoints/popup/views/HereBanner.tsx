@@ -1,21 +1,31 @@
 import { useState } from "react";
 import { AlertIcon, Button } from "@/components/ui";
-import { markSaved, pendingItem, type CvVersion, type Pending, type Site } from "@/lib/store";
+import { markSaved, setWaiting, type CvVersion, type Site } from "@/lib/store";
 import { putCvInTab } from "@/lib/tab";
 
 type Problem = "no-box" | "blocked" | "no-file";
 
 const problems: Record<Problem, string> = {
-  "no-box": "Kept couldn't find an upload box on this page. Open the page where the site asks for your CV, then try again.",
+  "no-box":
+    "Kept couldn't find an upload box on this page. Open the page where the site asks for your CV, then try again.",
   blocked: "Browsers don't let extensions work on this page.",
   "no-file": "The file for this version is missing. Save your CV again from the main screen.",
 };
 
 /** Shown at the top of the popup when the current tab is one of the user's sites. */
-export default function HereBanner({ site, latest, tabId, pending }: { site: Site; latest: CvVersion; tabId: number; pending: Pending | null }) {
+export default function HereBanner({
+  site,
+  latest,
+  tabId,
+  waiting,
+}: {
+  site: Site;
+  latest: CvVersion;
+  tabId: number;
+  waiting: boolean;
+}) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
-  const waiting = pending?.siteId === site.id && pending.v === latest.v;
   const current = site.version === latest.v;
 
   async function put() {
@@ -23,14 +33,11 @@ export default function HereBanner({ site, latest, tabId, pending }: { site: Sit
     setProblem(null);
     const result = await putCvInTab(tabId, latest);
     setBusy(false);
-    if (result === "ok") await pendingItem.setValue({ siteId: site.id, v: latest.v, at: Date.now() });
+    if (result === "ok") await setWaiting(site.id, latest.v);
     else setProblem(result);
   }
 
-  async function saved() {
-    await markSaved(site.id, latest.v);
-    await pendingItem.setValue(null);
-  }
+  const saved = () => markSaved(site.id, latest.v);
 
   let body;
   if (waiting) {
@@ -44,7 +51,7 @@ export default function HereBanner({ site, latest, tabId, pending }: { site: Sit
           <Button variant="stamp" onClick={saved}>
             I saved it
           </Button>
-          <Button onClick={() => pendingItem.setValue(null)}>Not yet</Button>
+          <Button onClick={() => setWaiting(site.id, null)}>Not yet</Button>
         </div>
       </>
     );
@@ -58,7 +65,8 @@ export default function HereBanner({ site, latest, tabId, pending }: { site: Sit
             </>
           ) : (
             <>
-              You're on <span className="font-semibold">{site.name}</span>. Put v{latest.v} in the upload box on this page?
+              You're on <span className="font-semibold">{site.name}</span>. Put v{latest.v} in the upload box on this
+              page?
             </>
           )}
         </p>

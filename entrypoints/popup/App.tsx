@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { pendingItem, siteForUrl, sitesItem, versionsItem } from "@/lib/store";
+import { runItem, siteForUrl, sitesItem, versionsItem, waitingItem } from "@/lib/store";
 import { useStored } from "@/lib/use-stored";
 import { currentTab } from "@/lib/tab";
 import Start from "./views/Start";
@@ -14,7 +14,8 @@ export type View = { name: "home" } | { name: "add" } | { name: "history" } | { 
 export default function App() {
   const versions = useStored(versionsItem);
   const sites = useStored(sitesItem);
-  const pending = useStored(pendingItem);
+  const waiting = useStored(waitingItem);
+  const run = useStored(runItem);
   const [tab, setTab] = useState<Tab>();
   const [view, setView] = useState<View>({ name: "home" });
 
@@ -22,7 +23,7 @@ export default function App() {
     currentTab().then(setTab);
   }, []);
 
-  if (versions === undefined || sites === undefined || pending === undefined) return null;
+  if (versions === undefined || sites === undefined || waiting === undefined || run === undefined) return null;
 
   const latest = versions.at(-1);
   if (!latest) return <Start />;
@@ -47,7 +48,8 @@ export default function App() {
           sites={sites}
           here={here}
           tab={tab}
-          pending={pending}
+          waiting={waiting}
+          run={run}
           onAdd={() => setView({ name: "add" })}
           onHistory={() => setView({ name: "history" })}
           onSite={(id) => setView({ name: "site", id })}

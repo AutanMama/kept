@@ -1,27 +1,36 @@
-import { Button, DocIcon, Footer, Header, SectionLabel, Stamp, Wordmark, CheckIcon } from "@/components/ui";
+import { browser } from "#imports";
+import { Button, CheckIcon, DocIcon, Footer, Header, Stamp, Wordmark } from "@/components/ui";
 import { fileSize, shortDate, siteStatus } from "@/lib/format";
+import type { Message } from "@/lib/messages";
 import { openAndClose, uploadPageUrl } from "@/lib/open";
-import type { CvVersion, Pending, Site } from "@/lib/store";
+import { markSaved, type CvVersion, type Run, type Site, type Waiting } from "@/lib/store";
 import type { Tab } from "../App";
 import HereBanner from "./HereBanner";
+import RunPanel from "./RunPanel";
 
 type Props = {
   latest: CvVersion;
   sites: Site[];
   here: Site | undefined;
   tab: Tab | undefined;
-  pending: Pending | null;
+  waiting: Waiting;
+  run: Run | null;
   onAdd: () => void;
   onHistory: () => void;
   onSite: (id: string) => void;
 };
 
-export default function Home({ latest, sites, here, tab, pending, onAdd, onHistory, onSite }: Props) {
+export default function Home({ latest, sites, here, tab, waiting, run, onAdd, onHistory, onSite }: Props) {
   const rows = sites
-    .map((site) => ({ site, status: siteStatus(site.version, latest.v) }))
+    .map((site) => ({
+      site,
+      status: siteStatus(site.version, latest.v),
+      inBox: waiting[site.id] === latest.v,
+    }))
     .sort((a, b) => Number(b.status.behind) - Number(a.status.behind) || a.site.name.localeCompare(b.site.name));
   const behind = rows.filter((r) => r.status.behind).length;
   const onWebPage = !!tab?.url && /^https?:/.test(tab.url);
+  const showRun = run !== null && run.v === latest.v;
 
   return (
     <>
@@ -34,7 +43,14 @@ export default function Home({ latest, sites, here, tab, pending, onAdd, onHisto
         }
       />
 
-      {here && tab?.id !== undefined && <HereBanner site={here} latest={latest} tabId={tab.id} pending={pending} />}
+      {showRun ? (
+        <RunPanel run={run} sites={sites} latest={latest} />
+      ) : (
+        here &&
+        tab?.id !== undefined && (
+          <HereBanner site={here} latest={latest} tabId={tab.id} waiting={waiting[here.id] === latest.v} />
+        )
+      )}
 
       <section className="flex items-center gap-3 border-b border-line px-4 py-4">
         <DocIcon />
@@ -52,44 +68,64 @@ export default function Home({ latest, sites, here, tab, pending, onAdd, onHisto
         </Button>
       </div>
 
-      <SectionLabel>
-        Your sites{sites.length > 0 && ` · ${behind === 0 ? "all current" : `${behind} behind`}`}
-      </SectionLabel>
+      {/* While Update all is showing, the panel above already lists every site that's behind. */}
+      {!showRun && (
+        <>
+          <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
+            <p className="font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">
+              Your sites
+              {sites.length > 0 && ` · ${behind === 0 ? "all current" : `${behind} behind`}`}
+            </p>
+            {behind > 0 && (
+              <Button
+                variant="stamp"
+                onClick={() =>
+                  browser.runtime.sendMessage({
+                    type: "update-all",
+                  } satisfies Message)
+                }
+              >
+                {behind === 1 ? "Update 1 site" : `Update all ${behind}`}
+              </Button>
+            )}
+          </div>
 
-      {rows.length === 0 ? (
-        <p className="px-4 pb-5 leading-relaxed text-muted">
-          Open the page where a job site asks for your CV, then click Kept and add it here.
-        </p>
-      ) : (
-        <ul className="max-h-[260px] overflow-y-auto">
-          {rows.map(({ site, status }) => (
-            <li
-              key={site.id}
-              className={`flex items-center gap-3 border-t border-line px-4 py-2.5 ${status.behind ? "hover:bg-stamp-soft" : "hover:bg-surface"}`}
-            >
-              <button type="button" onClick={() => onSite(site.id)} className="min-w-0 flex-1 text-left">
-                <span className="block truncate font-medium">{site.name}</span>
-                <span className={`mt-0.5 block font-mono text-xs ${status.behind ? "text-stamp" : "text-muted"}`}>
-                  {status.text}
-                </span>
-              </button>
-              {site.id === here?.id ? (
-                <span className="font-mono text-xs text-muted">this tab</span>
-              ) : status.behind ? (
-                <Button variant="stamp" onClick={() => openAndClose(site.url)}>
-                  Update
-                </Button>
-              ) : (
-                <span className="flex items-center gap-1.5 font-mono text-xs font-medium">
-                  <CheckIcon /> Current
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
+          {rows.length === 0 ? (
+            <p className="px-4 pb-5 leading-relaxed text-muted">
+              Open the page where a job site asks for your CV, then click Kept and add it here.
+            </p>
+          ) : (
+            <ul className="max-h-[260px] overflow-y-auto">
+              {rows.map(({ site, status, inBox }) => (
+                <li
+                  key={site.id}
+                  className={`flex items-center gap-3 border-t border-line px-4 py-2.5 ${status.behind ? "hover:bg-stamp-soft" : "hover:bg-surface"}`}
+                >
+                  <button type="button" onClick={() => onSite(site.id)} className="min-w-0 flex-1 text-left">
+                    <span className="block truncate font-medium">{site.name}</span>
+                    <span className={`mt-0.5 block font-mono text-xs ${status.behind ? "text-stamp" : "text-muted"}`}>
+                      {inBox ? `v${latest.v} in the box · not saved yet` : status.text}
+                    </span>
+                  </button>
+                  {site.id === here?.id ? (
+                    <span className="font-mono text-xs text-muted">this tab</span>
+                  ) : inBox ? (
+                    <Button onClick={() => markSaved(site.id, latest.v)}>I saved it</Button>
+                  ) : status.behind ? (
+                    <Button onClick={() => openAndClose(site.url)}>Open</Button>
+                  ) : (
+                    <span className="flex items-center gap-1.5 font-mono text-xs font-medium">
+                      <CheckIcon /> Current
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
       )}
 
-      {onWebPage && !here && (
+      {onWebPage && !here && !showRun && (
         <div className="border-t border-line px-4 py-3">
           <Button onClick={onAdd} className="w-full">
             Add this page as a site
