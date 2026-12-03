@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kept · Your CV, up to date on every job site</title>
+    <meta
+      name="description"
+      content="Update your CV once. Kept shows which job sites still have an old copy and puts the new one in for you. Free browser extension, nothing leaves your browser."
+    />
+    <meta property="og:title" content="Kept · Your CV, up to date on every job site" />
+    <meta property="og:description" content="Update your CV once. Kept puts the new one on every job site you use." />
+    <meta property="og:image" content="/img/og.png" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="wrap top">
+      <a href="/" class="word">Kept</a>
+      <a href="https://github.com/AutanMama/kept" class="quiet">Code on GitHub</a>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <div>
+          <p class="label"><span class="stamp">v4</span> Browser extension · free</p>
+          <h1>Update your CV once. Kept puts it on every job site.</h1>
+          <p class="lead">
+            You change your CV, then go back to Wellfound, Mercor, LinkedIn and the rest to upload it again. Kept gives
+            every CV a version number, shows which sites still have an old one, and puts the new one in for you.
+          </p>
+          <div class="actions">
+            <span class="btn btn-off" aria-disabled="true">Coming soon to Chrome</span>
+            <a class="btn btn-line" href="https://github.com/AutanMama/kept">See the code</a>
+          </div>
+          <p class="note">Works in Chrome, Edge and Brave. Firefox next.</p>
+        </div>
+        <figure class="shot">
+          <picture>
+            <source srcset="/img/dark-home.png" media="(prefers-color-scheme: dark)" />
+            <img
+              src="/img/light-home.png"
+              width="360"
+              height="562"
+              alt="Kept popup: CV at version 4. Indeed, LinkedIn and Mercor are behind, micro1 and Wellfound are current. An Update all 3 button."
+            />
+          </picture>
+        </figure>
+      </section>
+
+      <section class="wrap steps" aria-labelledby="how">
+        <h2 id="how" class="label">How it works</h2>
+        <ol>
+          <li>
+            <span class="num">01</span>
+            <h3>Save your CV</h3>
+            <p>It becomes v1. Changed something? Save it again and it's v2. Kept keeps the last five files.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>Tick your sites</h3>
+            <p>Pick the job sites you use from the list, or add any site from its upload page.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>Update all</h3>
+            <p>Kept opens each site that's behind and puts the new CV in its upload box. You check and save.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="wrap split">
+        <figure class="shot">
+          <picture>
+            <source srcset="/img/dark-run.png" media="(prefers-color-scheme: dark)" />
+            <img
+              src="/img/light-run.png"
+              width="360"
+              height="519"
+              alt="Update to v4: Mercor and LinkedIn have v4 in the upload box. Indeed has no upload box, with Retry and Go to tab buttons."
+            />
+          </picture>
+        </figure>
+        <div>
+          <h2>One click, every site that's behind.</h2>
+          <p>
+            Kept opens each site in a background tab, waits for the upload box to appear, and puts your new CV in, the
+            same as if you had picked the file yourself.
+          </p>
+          <p>
+            If a site wants you signed in first, Kept says so. Sign in, press Retry, and it carries on. The first time it
+            finds a site's real upload page, it remembers it for next time.
+          </p>
+          <p class="muted">Kept never presses save for you. Some sites save straight away, the others are one click.</p>
+        </div>
+      </section>
+
+      <section class="wrap privacy" aria-labelledby="private">
+        <h2 id="private">Your CV stays with you.</h2>
+        <ul>
+          <li>
+            <b>No account, no server.</b>
+            Your CV and your list of sites live in your browser's own storage. Nothing is sent to us or anyone else.
+          </li>
+          <li>
+            <b>Only the sites you pick.</b>
+            Kept asks for access to each job site you add, and nothing more. It can't see any other website.
+          </li>
+          <li>
+            <b>No passwords, no bots.</b>
+            Kept uses the browser you're already signed into. It never logs in for you and never submits a form.
+          </li>
+        </ul>
+        <a href="/privacy" class="quiet">Read the privacy policy</a>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span>Kept · built by <a href="https://naija-tech-hub.vercel.app">Zulkiflu Garba</a></span>
+      <span><a href="/privacy">Privacy</a> · <a href="https://github.com/AutanMama/kept">GitHub</a></span>
+    </footer>
+  </body>
+</html>
