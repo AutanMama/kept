@@ -31,6 +31,9 @@ export default function Home({ latest, sites, here, tab, waiting, run, onAdd, on
   const behind = rows.filter((r) => r.status.behind).length;
   const onWebPage = !!tab?.url && /^https?:/.test(tab.url);
   const showRun = run !== null && run.v === latest.v;
+  // On a site's page, offer to put the CV in here, unless Update all already did.
+  const hereState = showRun ? run.items.find((i) => i.siteId === here?.id)?.state : undefined;
+  const showHere = hereState !== "in-box" && hereState !== "opening";
 
   return (
     <>
@@ -43,14 +46,16 @@ export default function Home({ latest, sites, here, tab, waiting, run, onAdd, on
         }
       />
 
-      {showRun ? (
-        <RunPanel run={run} sites={sites} latest={latest} />
-      ) : (
-        here &&
-        tab?.id !== undefined && (
-          <HereBanner site={here} latest={latest} tabId={tab.id} waiting={waiting[here.id] === latest.v} />
-        )
+      {showHere && here && tab?.id !== undefined && tab.url && (
+        <HereBanner
+          site={here}
+          latest={latest}
+          tabId={tab.id}
+          tabUrl={tab.url}
+          waiting={waiting[here.id] === latest.v}
+        />
       )}
+      {showRun && <RunPanel run={run} sites={sites} latest={latest} />}
 
       <section className="flex items-center gap-3 border-b border-line px-4 py-4">
         <DocIcon />
@@ -92,7 +97,7 @@ export default function Home({ latest, sites, here, tab, waiting, run, onAdd, on
 
           {rows.length === 0 ? (
             <p className="px-4 pb-5 leading-relaxed text-muted">
-              Open the page where a job site asks for your CV, then click Kept and add it here.
+              Click Add sites and tick the job sites where you keep your CV.
             </p>
           ) : (
             <ul className="max-h-[260px] overflow-y-auto">
@@ -125,11 +130,16 @@ export default function Home({ latest, sites, here, tab, waiting, run, onAdd, on
         </>
       )}
 
-      {onWebPage && !here && !showRun && (
-        <div className="border-t border-line px-4 py-3">
-          <Button onClick={onAdd} className="w-full">
-            Add this page as a site
+      {!showRun && (
+        <div className="flex gap-2 border-t border-line px-4 py-3">
+          <Button className="flex-1" onClick={() => openAndClose(uploadPageUrl("#sites"))}>
+            + Add sites
           </Button>
+          {onWebPage && !here && (
+            <Button className="flex-1" onClick={onAdd}>
+              Add this page
+            </Button>
+          )}
         </div>
       )}
       <Footer />

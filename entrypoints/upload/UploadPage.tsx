@@ -1,122 +1,182 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { browser } from "#imports";
 import { saveNewVersion, sitesItem, versionsItem, type CvVersion } from "@/lib/store";
 import { fileSize, shortDate } from "@/lib/format";
+import type { Message } from "@/lib/messages";
 import { useStored } from "@/lib/use-stored";
 import { AlertIcon, DocIcon, Stamp } from "@/components/ui";
+import SitePicker from "./SitePicker";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const ACCEPT = ".pdf,.doc,.docx";
 const OK_TYPE = /\.(pdf|docx?)$/i;
 
+type Step = "pick" | "saved" | "sites" | "started";
+
+const primary =
+  "rounded-sm bg-stamp px-4 py-2.5 text-sm font-semibold text-on-stamp hover:brightness-95 disabled:opacity-40";
+const secondary = "rounded-sm border border-line px-4 py-2.5 text-sm font-semibold hover:border-ink";
+
+/** Full-tab page for saving the CV and choosing sites. File pickers close extension popups, so this lives in a tab. */
 export default function UploadPage() {
   const versions = useStored(versionsItem);
   const sites = useStored(sitesItem);
-  const input = useRef<HTMLInputElement>(null);
+  const [step, setStep] = useState<Step>(location.hash === "#sites" ? "sites" : "pick");
   const [saved, setSaved] = useState<CvVersion | null>(null);
-  const [error, setError] = useState("");
-  const [over, setOver] = useState(false);
 
   if (!versions || !sites) return null;
   const latest = versions.at(-1);
+  const behind = latest ? sites.filter((s) => s.version !== latest.v).length : 0;
 
-  async function take(file: File | undefined) {
-    if (!file) return;
-    if (!OK_TYPE.test(file.name)) return setError("Kept takes PDF or Word files (.pdf, .doc, .docx).");
-    if (file.size > MAX_BYTES) return setError("That file is over 10 MB. Most job sites won't accept it.");
-    setError("");
-    setSaved(await saveNewVersion(file));
+  function updateAll() {
+    browser.runtime.sendMessage({ type: "update-all" } satisfies Message);
+    setStep("started");
+  }
+
+  async function onSaved(cv: CvVersion) {
+    setSaved(cv);
+    setStep(sites!.length === 0 ? "sites" : "saved");
   }
 
   return (
     <main className="mx-auto max-w-[560px] px-4 py-14">
       <p className="text-lg font-bold tracking-[-0.02em]">Kept</p>
 
-      {saved ? (
-        <section className="mt-8 rounded-sm border border-line bg-paper p-8">
+      {step === "pick" && <Picker latest={latest} onSaved={onSaved} />}
+
+      {step === "saved" && saved && (
+        <Card>
           <Stamp v={saved.v} />
-          <h1 className="mt-5 text-[28px] leading-tight font-bold tracking-[-0.03em]">Saved as version {saved.v}</h1>
-          <p className="mt-3 font-mono text-[13px] text-muted">
-            {saved.name} · {fileSize(saved.size)} · {shortDate(saved.savedAt)}
-          </p>
+          <Title>Saved as version {saved.v}</Title>
+          <Meta cv={saved} />
           <p className="mt-6 text-[15px] leading-relaxed">
-            {sites.length > 0
-              ? `${sites.length === 1 ? "Your 1 site is" : `All ${sites.length} of your sites are`} now behind. Open Kept on each site's upload page to put v${saved.v} in.`
-              : "Next, open the page where a job site asks for your CV, then click Kept to add that site."}
+            {behind === 1 ? "1 site is" : `${behind} sites are`} now behind. Kept can open them and put v{saved.v} in
+            for you.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => window.close()}
-              className="rounded-sm bg-stamp px-4 py-2.5 text-sm font-semibold text-on-stamp hover:brightness-95"
-            >
-              Close this tab
+            <button type="button" className={primary} onClick={updateAll}>
+              Update all {behind} now
             </button>
-            <button
-              type="button"
-              onClick={() => setSaved(null)}
-              className="rounded-sm border border-line px-4 py-2.5 text-sm font-semibold hover:border-ink"
-            >
-              Save another version
+            <button type="button" className={secondary} onClick={() => window.close()}>
+              Later
             </button>
           </div>
-        </section>
-      ) : (
+        </Card>
+      )}
+
+      {step === "sites" && (
         <section className="mt-8">
-          <h1 className="text-[28px] leading-tight font-bold tracking-[-0.03em]">
-            {latest ? "Save a new version of your CV" : "Start with your CV"}
-          </h1>
-          <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-muted">
-            {latest
-              ? `Your latest is v${latest.v}, saved ${shortDate(latest.savedAt)}. The file you choose becomes v${latest.v + 1}.`
-              : "Kept gives each CV you save a version number, then shows which job sites still have an old one."}
-          </p>
-
-          <div
-            onDragOver={(e) => {
-              e.preventDefault();
-              setOver(true);
-            }}
-            onDragLeave={() => setOver(false)}
-            onDrop={(e) => {
-              e.preventDefault();
-              setOver(false);
-              take(e.dataTransfer.files[0]);
-            }}
-            className={`mt-8 flex flex-col items-center rounded-sm border-[1.5px] border-dashed bg-paper px-6 py-12 text-center transition-colors ${
-              over ? "border-stamp bg-stamp-soft" : "border-line"
-            }`}
-          >
-            <DocIcon />
-            <p className="mt-4 text-[15px] font-semibold">Drop your CV here</p>
-            <p className="mt-1 text-[13px] text-muted">or</p>
-            <button
-              type="button"
-              onClick={() => input.current?.click()}
-              className="mt-3 rounded-sm bg-stamp px-4 py-2.5 text-sm font-semibold text-on-stamp hover:brightness-95"
-            >
-              Choose a file
-            </button>
-            <p className="mt-5 font-mono text-xs text-muted">PDF or Word · up to 10 MB · stays in this browser</p>
-            <input
-              ref={input}
-              type="file"
-              accept={ACCEPT}
-              hidden
-              onChange={(e) => {
-                take(e.target.files?.[0]);
-                e.target.value = "";
-              }}
-            />
-          </div>
-
-          {error && (
-            <p role="alert" className="mt-4 flex gap-2 text-sm text-error">
-              <AlertIcon />
-              {error}
+          {saved && (
+            <p className="mb-6 flex items-center gap-2.5 font-mono text-[13px] text-muted">
+              <Stamp v={saved.v} small /> {saved.name} saved
             </p>
           )}
+          <Title>Where do you keep your CV?</Title>
+          <p className="mt-3 mb-7 max-w-[460px] text-[15px] leading-relaxed text-muted">
+            Tick the job sites you use. Kept will keep each one up to date.
+          </p>
+          <SitePicker sites={sites} onAdded={() => setStep(latest ? "saved" : "pick")} />
+          {sites.length > 0 && (
+            <button type="button" className={`${secondary} mt-3`} onClick={() => window.close()}>
+              Close
+            </button>
+          )}
         </section>
+      )}
+
+      {step === "started" && (
+        <Card>
+          <Title>Kept is opening your sites</Title>
+          <p className="mt-4 text-[15px] leading-relaxed">
+            Each site opens in a new tab and Kept puts your CV in the upload box. Click{" "}
+            <span className="font-semibold">Kept</span> in your toolbar to see how each one went.
+          </p>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted">
+            Some sites save straight away. On the others, press save.
+          </p>
+          <button type="button" className={`${primary} mt-7`} onClick={() => window.close()}>
+            Close this tab
+          </button>
+        </Card>
       )}
     </main>
   );
 }
+
+function Picker({ latest, onSaved }: { latest: CvVersion | undefined; onSaved: (cv: CvVersion) => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState("");
+  const [over, setOver] = useState(false);
+
+  async function take(file: File | undefined) {
+    if (!file) return;
+    if (!OK_TYPE.test(file.name)) return setError("Kept takes PDF or Word files (.pdf, .doc, .docx).");
+    if (file.size > MAX_BYTES) return setError("That file is over 10 MB. Most job sites won't accept it.");
+    setError("");
+    onSaved(await saveNewVersion(file));
+  }
+
+  return (
+    <section className="mt-8">
+      <Title>{latest ? "Save a new version of your CV" : "Start with your CV"}</Title>
+      <p className="mt-3 max-w-[460px] text-[15px] leading-relaxed text-muted">
+        {latest
+          ? `Your latest is v${latest.v}, saved ${shortDate(latest.savedAt)}. The file you choose becomes v${latest.v + 1}.`
+          : "Kept gives each CV you save a version number, then puts the newest one on every job site you use."}
+      </p>
+
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setOver(true);
+        }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setOver(false);
+          take(e.dataTransfer.files[0]);
+        }}
+        className={`mt-8 flex flex-col items-center rounded-sm border-[1.5px] border-dashed bg-paper px-6 py-12 text-center transition-colors ${
+          over ? "border-stamp bg-stamp-soft" : "border-line"
+        }`}
+      >
+        <DocIcon />
+        <p className="mt-4 text-[15px] font-semibold">Drop your CV here</p>
+        <p className="mt-1 text-[13px] text-muted">or</p>
+        <button type="button" onClick={() => input.current?.click()} className={`${primary} mt-3`}>
+          Choose a file
+        </button>
+        <p className="mt-5 font-mono text-xs text-muted">PDF or Word · up to 10 MB · stays in this browser</p>
+        <input
+          ref={input}
+          type="file"
+          accept={ACCEPT}
+          hidden
+          onChange={(e) => {
+            take(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+      </div>
+
+      {error && (
+        <p role="alert" className="mt-4 flex gap-2 text-sm text-error">
+          <AlertIcon />
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+
+const Card = ({ children }: { children: ReactNode }) => (
+  <section className="mt-8 rounded-sm border border-line bg-paper p-8">{children}</section>
+);
+const Title = ({ children }: { children: ReactNode }) => (
+  <h1 className="mt-5 text-[28px] leading-tight font-bold tracking-[-0.03em] first:mt-0">{children}</h1>
+);
+const Meta = ({ cv }: { cv: CvVersion }) => (
+  <p className="mt-3 font-mono text-[13px] text-muted">
+    {cv.name} · {fileSize(cv.size)} · {shortDate(cv.savedAt)}
+  </p>
+);

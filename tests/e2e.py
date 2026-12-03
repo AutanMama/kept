@@ -26,7 +26,12 @@ def update_all(p):
     eid=pg.evaluate("document.querySelector('extensions-manager').shadowRoot.querySelector('extensions-item-list').shadowRoot.querySelector('extensions-item').id")
     base=f"chrome-extension://{eid}"; pg.close()
     up=ctx.new_page(); up.goto(base+"/upload.html"); up.locator("input[type=file]").set_input_files(CV1)
-    expect(up.get_by_text("Saved as version 1")).to_be_visible()
+    expect(up.get_by_text("Where do you keep your CV?")).to_be_visible()
+    up.get_by_role("checkbox",name="Wellfound").check(); up.get_by_role("checkbox",name="Mercor").check()
+    up.get_by_role("button",name="Add 2 sites").click(); up.wait_for_timeout(500)
+    added=up.evaluate("async()=>(await chrome.storage.local.get('sites')).sites.map(s=>s.name+'|'+s.version+'|'+s.url)")
+    check(sorted(added)==["Mercor|0|https://work.mercor.com/profile?tab=resume","Wellfound|0|https://wellfound.com/profile/edit/resume"],f"site picker adds ticked sites {added}")
+    up.screenshot(path=f"{SHOTS}/setup-after-pick.png",full_page=True)
     up.evaluate("""async()=>{const L='http://localhost:8765/';const mk=(id,name,url,host)=>({id,name,url,host,version:0,updatedAt:null});
       await chrome.storage.local.set({sites:[mk('a','Plain',L+'plain.html','localhost'),mk('b','Hidden',L+'hidden.html','localhost'),
         mk('c','Drop only',L+'droponly.html','localhost'),mk('d','No box',L+'nobox.html','localhost'),
@@ -44,7 +49,7 @@ def update_all(p):
     check("nobox.html" in tabs,"update all: no-box site was opened")
     check(not any("example.com" in pg.url for pg in ctx.pages),"update all: site without access not opened")
     check(pp.get_by_text("is in the box").count()==3,"update all: 3 in the box")
-    check(pp.get_by_text("no upload box found").count()==1,"update all: no-box reported")
+    check(pp.get_by_text("no upload box here").count()==1,"update all: no-box reported")
     check(pp.get_by_role("button",name="Allow").count()==1,"update all: no-access offers Allow")
     pp.get_by_role("button",name="I saved all 3").click(); pp.wait_for_timeout(300)
     check(pp.get_by_text("saved v1").count()==3,"update all: 3 marked saved")
@@ -73,10 +78,10 @@ try:
       up=ctx.new_page(); up.set_viewport_size({"width":1100,"height":760}); up.goto(base+"/upload.html"); up.wait_for_timeout(300)
       up.screenshot(path=f"{SHOTS}/{scheme}-02-upload.png")
       up.locator("input[type=file]").set_input_files(CV1)
-      expect(up.get_by_text("Saved as version 1")).to_be_visible(); up.screenshot(path=f"{SHOTS}/{scheme}-03-saved.png")
+      expect(up.get_by_text("Where do you keep your CV?")).to_be_visible(); up.screenshot(path=f"{SHOTS}/{scheme}-03-pick-sites.png",full_page=True)
       site=ctx.new_page(); site.goto("http://localhost:8765/plain.html")
-      pp=popup(); expect(pp.get_by_text("Add this page as a site")).to_be_visible(); shot(pp,"04-home-nosites")
-      pp.get_by_text("Add this page as a site").click(); check(pp.get_by_label("Name").input_value()=="Localhost","name guessed from host")
+      pp=popup(); expect(pp.get_by_role("button",name="Add this page")).to_be_visible(); shot(pp,"04-home-nosites")
+      pp.get_by_role("button",name="Add this page").click(); check(pp.get_by_label("Name").input_value()=="Localhost","name guessed from host")
       pp.get_by_label("Name").fill("Mercor"); shot(pp,"05-add-site")
       pp.get_by_role("button",name="Add site").click()
       expect(pp.get_by_text("Put v1 in this page")).to_be_visible(); shot(pp,"06-here")
@@ -100,6 +105,8 @@ try:
           if expect_ok:
               check(site.locator("#out").inner_text()==f"Test-CV-v2.pdf|{SIZE2}",f"{pagename} received file")
               check(pp.get_by_text("I saved it").is_visible(),f"{pagename} shows waiting")
+              learned=pp.evaluate("async()=>(await chrome.storage.local.get('sites')).sites.find(s=>s.name==='Mercor').url")
+              check(learned.endswith(f"/{pagename}.html"),f"{pagename} learned as Mercor's upload page")
               pp.get_by_text("Not yet").click()
           else:
               check(pp.get_by_text("couldn't find an upload box").is_visible(),"nobox shows error"); shot(pp,"10-nobox")

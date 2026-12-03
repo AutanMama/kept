@@ -6,4 +6,4 @@ export async function openAndClose(url: string) {
   window.close();
 }
 
-export const uploadPageUrl = () => browser.runtime.getURL("/upload.html");
+export const uploadPageUrl = (hash = "") => browser.runtime.getURL(`/upload.html${hash}`);

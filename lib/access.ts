@@ -11,6 +11,6 @@ export function hasAccess(host: string) {
 }
 
 /** Must be called straight from a click, before any await, or the browser refuses. */
-export function askAccess(host: string) {
-  return browser.permissions.request({ origins: originsFor(host) }).catch(() => false);
+export function askAccess(...hosts: string[]) {
+  return browser.permissions.request({ origins: hosts.flatMap(originsFor) }).catch(() => false);
 }

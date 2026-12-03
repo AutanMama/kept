@@ -17,11 +17,11 @@ Kept gives every CV you save a version number. For each site you add, it remembe
 ## How it works
 
 1. **Save your CV.** It becomes v1. Next time you change it, save it again and it becomes v2.
-2. **Add your sites.** Open the page where a site asks for your CV, click Kept, and add it.
-3. **Update all.** Click **Update all** and Kept opens every site that's behind in a background tab, waits for the page, finds the upload box and puts your new CV in it, the same as if you had picked the file yourself.
+2. **Tick your sites.** Wellfound, Mercor, LinkedIn, Indeed, micro1, Turing, or any other site from its upload page. Your browser asks once to let Kept work on them.
+3. **Update all.** Kept opens every site that's behind in a background tab, waits for the upload box and puts your new CV in it, the same as if you had picked the file yourself.
 4. **Check and save.** Some sites save straight away. On the others, press save. Then click **I saved all** and those sites are marked current.
 
-You can also do one site at a time: open its upload page, click Kept and choose **Put v2 in this page**.
+Kept knows the upload page for some sites. For the rest it starts at the site's main page and learns the real upload page the first time you put your CV in there.
 
 ## Privacy
 

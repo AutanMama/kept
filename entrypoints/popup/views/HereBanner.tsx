@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AlertIcon, Button } from "@/components/ui";
-import { markSaved, setWaiting, type CvVersion, type Site } from "@/lib/store";
+import { markSaved, setRunState, setWaiting, updateSite, type CvVersion, type Site } from "@/lib/store";
 import { putCvInTab } from "@/lib/tab";
 
 type Problem = "no-box" | "blocked" | "no-file";
@@ -17,11 +17,13 @@ export default function HereBanner({
   site,
   latest,
   tabId,
+  tabUrl,
   waiting,
 }: {
   site: Site;
   latest: CvVersion;
   tabId: number;
+  tabUrl: string;
   waiting: boolean;
 }) {
   const [busy, setBusy] = useState(false);
@@ -33,8 +35,12 @@ export default function HereBanner({
     setProblem(null);
     const result = await putCvInTab(tabId, latest);
     setBusy(false);
-    if (result === "ok") await setWaiting(site.id, latest.v);
-    else setProblem(result);
+    if (result === "ok") {
+      // This page has a working upload box, so it's the one to open next time.
+      if (tabUrl !== site.url) await updateSite(site.id, { url: tabUrl });
+      await setWaiting(site.id, latest.v);
+      await setRunState(site.id, "in-box");
+    } else setProblem(result);
   }
 
   const saved = () => markSaved(site.id, latest.v);

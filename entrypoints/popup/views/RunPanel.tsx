@@ -75,7 +75,7 @@ function RunStatus({ item, saved, v }: { item: RunItem; saved: boolean; v: numbe
     case "no-box":
       return (
         <span className={`${line} flex gap-1.5 text-error`}>
-          <AlertIcon /> no upload box found. Signed out?
+          <AlertIcon /> no upload box here. Signed out?
         </span>
       );
     case "no-access":

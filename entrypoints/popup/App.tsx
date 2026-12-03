@@ -33,7 +33,7 @@ export default function App() {
 
   switch (view.name) {
     case "add":
-      return <AddSite tab={tab} latest={latest} onDone={home} />;
+      return <AddSite tab={tab} onDone={home} />;
     case "history":
       return <History versions={versions} onBack={home} />;
     case "site": {

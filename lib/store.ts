@@ -62,17 +62,27 @@ export function getFile(v: number) {
   return storage.getItem<string>(fileKey(v));
 }
 
-export async function addSite(input: { name: string; url: string; version: number | null }) {
-  const site: Site = {
+export const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
+/** Adds sites as having an older copy of the CV, so the next Update all includes them. */
+export async function addSites(input: { name: string; url: string }[]) {
+  const added: Site[] = input.map((s) => ({
     id: crypto.randomUUID(),
-    name: input.name.trim(),
-    url: input.url,
-    host: new URL(input.url).hostname.replace(/^www\./, ""),
-    version: input.version,
-    updatedAt: input.version ? Date.now() : null,
-  };
-  await sitesItem.setValue([...(await sitesItem.getValue()), site]);
-  return site;
+    name: s.name.trim(),
+    url: s.url,
+    host: hostOf(s.url),
+    version: 0,
+    updatedAt: null,
+  }));
+  await sitesItem.setValue([...(await sitesItem.getValue()), ...added]);
+  return added;
+}
+
+/** Records the outcome for one site in the current Update all, if there is one. */
+export async function setRunState(siteId: string, state: RunState) {
+  const run = await runItem.getValue();
+  if (!run?.items.some((i) => i.siteId === siteId)) return;
+  await runItem.setValue({ ...run, items: run.items.map((i) => (i.siteId === siteId ? { ...i, state } : i)) });
 }
 
 export async function updateSite(id: string, patch: Partial<Site>) {
