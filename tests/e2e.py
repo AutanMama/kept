@@ -79,7 +79,13 @@ try:
           pp=ctx.new_page(); pp.on("pageerror",lambda e:errors.append(str(e))); pp.goto(base+"/popup.html"); pp.wait_for_timeout(400); return pp
       def shot(pp,name):
           pp.screenshot(path=f"{SHOTS}/{scheme}-{name}.png",full_page=True)
-      pp=popup(); expect(pp.get_by_text("Start with your CV")).to_be_visible(); shot(pp,"01-start"); pp.close()
+      pp=popup(); expect(pp.get_by_text("Start with your CV")).to_be_visible(); shot(pp,"01-start")
+      # Theme switch flips the system theme and is remembered by the next popup
+      bg=lambda page: page.evaluate("getComputedStyle(document.body).backgroundColor")
+      before=bg(pp); pp.get_by_role("button",name="Switch to").click(); after=bg(pp)
+      pp2=popup(); remembered=bg(pp2); pp2.get_by_role("button",name="Switch to").click(); pp2.close()
+      check(before!=after and remembered==after,f"theme switch flips and is remembered ({before} -> {after}, next popup {remembered})")
+      pp.close()
       up=ctx.new_page(); up.set_viewport_size({"width":1100,"height":760}); up.goto(base+"/upload.html"); up.wait_for_timeout(300)
       up.screenshot(path=f"{SHOTS}/{scheme}-02-upload.png")
       up.locator("input[type=file]").set_input_files(CV1)

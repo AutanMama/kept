@@ -1,10 +1,10 @@
-import { Button, Footer, Header, Wordmark } from "@/components/ui";
+import { Button, Footer, Header, ThemeButton, Wordmark } from "@/components/ui";
 import { openAndClose, uploadPageUrl } from "@/lib/open";
 
 export default function Start() {
   return (
     <>
-      <Header left={<Wordmark />} />
+      <Header left={<Wordmark />} right={<ThemeButton />} />
       <section className="px-4 pt-7 pb-8">
         <span className="inline-grid place-items-center rounded-sm border-[1.5px] border-stamp px-1.5 py-1 text-[13px] font-medium leading-none text-stamp">
           v1

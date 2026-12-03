@@ -1,5 +1,5 @@
 import { browser } from "#imports";
-import { Button, CheckIcon, DocIcon, Footer, Header, Stamp, Wordmark } from "@/components/ui";
+import { Button, CheckIcon, DocIcon, Footer, Header, Stamp, ThemeButton, Wordmark } from "@/components/ui";
 import { fileSize, shortDate, siteStatus } from "@/lib/format";
 import type { Message } from "@/lib/messages";
 import { openAndClose, uploadPageUrl } from "@/lib/open";
@@ -40,9 +40,12 @@ export default function Home({ latest, sites, here, tab, waiting, run, onAdd, on
       <Header
         left={<Wordmark />}
         right={
-          <Button onClick={onHistory} aria-label="Version history">
-            History
-          </Button>
+          <div className="flex items-center gap-2">
+            <ThemeButton />
+            <Button onClick={onHistory} aria-label="Version history">
+              History
+            </Button>
+          </div>
         }
       />
 

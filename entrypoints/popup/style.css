@@ -40,8 +40,9 @@
   color-scheme: light;
 }
 
+/* Dark: follow the system unless the user picked a theme with the switch. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ink: #edeef0;
     --paper: #121417;
     --surface: #1b1e22;
@@ -53,6 +54,18 @@
     --error: #ff8a7a;
     color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --ink: #edeef0;
+  --paper: #121417;
+  --surface: #1b1e22;
+  --line: #2c3036;
+  --muted: #9aa1aa;
+  --stamp: #8ea2ff;
+  --stamp-soft: #1a2142;
+  --on-stamp: #0e1330;
+  --error: #ff8a7a;
+  color-scheme: dark;
 }
 
 @layer base {

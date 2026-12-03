@@ -19,9 +19,7 @@ export default function SiteDetail({ site, latest, onBack }: { site: Site; lates
       <BackHeader title={site.name} onBack={onBack} />
       <section className="px-4 py-4">
         <p className={`text-[13px] ${status.behind ? "text-stamp" : "text-muted"}`}>{status.text}</p>
-        {site.updatedAt && (
-          <p className="mt-1 text-xs text-muted">last updated {shortDate(site.updatedAt)}</p>
-        )}
+        {site.updatedAt && <p className="mt-1 text-xs text-muted">last updated {shortDate(site.updatedAt)}</p>}
         <p className="mt-4 text-xs font-medium text-muted">Upload page</p>
         <p className="mt-1 text-xs break-all">{site.url}</p>
 

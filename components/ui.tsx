@@ -1,4 +1,5 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { useState, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { isDark, toggleTheme } from "@/lib/theme";
 
 /** The Kept mark: a version number in an outlined box, like a rubber stamp. */
 export function Stamp({ v, muted = false, small = false }: { v: number; muted?: boolean; small?: boolean }) {
@@ -35,9 +36,7 @@ export function Button({ variant = "ghost", className = "", ...props }: ButtonPr
 }
 
 export function SectionLabel({ children }: { children: ReactNode }) {
-  return (
-    <p className="px-4 pt-4 pb-2 text-[13px] font-semibold">{children}</p>
-  );
+  return <p className="px-4 pt-4 pb-2 text-[13px] font-semibold">{children}</p>;
 }
 
 export function Header({ left, right }: { left: ReactNode; right?: ReactNode }) {
@@ -105,4 +104,50 @@ export function BackHeader({ title, onBack }: { title: string; onBack: () => voi
 
 export function Footer() {
   return <p className="border-t border-line px-4 py-3 text-xs text-muted">Nothing leaves your browser.</p>;
+}
+
+/** Switches between light and dark, and remembers the choice. */
+export function ThemeButton() {
+  const [dark, setDark] = useState(isDark);
+  return (
+    <button
+      type="button"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Light mode" : "Dark mode"}
+      onClick={() => {
+        toggleTheme();
+        setDark(isDark());
+      }}
+      className="grid size-[30px] place-items-center rounded-sm border border-line text-ink hover:border-ink"
+    >
+      {dark ? (
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+          aria-hidden
+        >
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+        </svg>
+      ) : (
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          aria-hidden
+        >
+          <circle cx="12" cy="12" r="4.5" />
+          <path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" />
+        </svg>
+      )}
+    </button>
+  );
 }

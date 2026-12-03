@@ -4,7 +4,7 @@ import { saveNewVersion, sitesItem, versionsItem, type CvVersion } from "@/lib/s
 import { fileSize, shortDate } from "@/lib/format";
 import type { Message } from "@/lib/messages";
 import { useStored } from "@/lib/use-stored";
-import { AlertIcon, DocIcon, Stamp } from "@/components/ui";
+import { AlertIcon, DocIcon, Stamp, ThemeButton } from "@/components/ui";
 import SitePicker from "./SitePicker";
 
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -41,7 +41,10 @@ export default function UploadPage() {
 
   return (
     <main className="mx-auto max-w-[560px] px-4 py-14">
-      <p className="text-lg font-bold tracking-[-0.02em]">Kept</p>
+      <div className="flex items-center justify-between">
+        <p className="text-lg font-bold tracking-[-0.02em]">Kept</p>
+        <ThemeButton />
+      </div>
 
       {step === "pick" && <Picker latest={latest} onSaved={onSaved} />}
 
@@ -95,8 +98,8 @@ export default function UploadPage() {
         <Card>
           <Title>{addedCount === 1 ? "1 site added" : `${addedCount} sites added`}</Title>
           <p className="mt-4 text-[15px] leading-relaxed">
-            {behind === 1 ? "1 site doesn't" : `${behind} sites don't`} have v{latest.v} yet. Kept can open them and put it in
-            for you.
+            {behind === 1 ? "1 site doesn't" : `${behind} sites don't`} have v{latest.v} yet. Kept can open them and put
+            it in for you.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             {behind > 0 && (

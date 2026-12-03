@@ -6,121 +6,200 @@
     <title>Kept · Your CV, up to date on every job site</title>
     <meta
       name="description"
-      content="Kept is a browser extension that remembers which version of your CV each job site has, and puts the new one in when you change it."
+      content="Change your CV once. Kept is a free browser extension that puts the new one on every job site you use, and shows you which ones still have an old copy."
     />
     <meta property="og:title" content="Kept · Your CV, up to date on every job site" />
-    <meta property="og:description" content="Update your CV once. Kept puts the new one on every job site you use." />
+    <meta property="og:description" content="Change your CV once. Every job site gets the new one." />
     <meta property="og:image" content="/img/og.png" />
     <link rel="icon" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/style.css" />
+    <script>
+      // Use the visitor's saved choice, if any, before the page draws. Otherwise follow the system.
+      try { const t = localStorage.getItem("kept-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+    </script>
   </head>
   <body>
-    <header class="wrap top">
-      <a href="/" class="brand"><img src="/img/icon.png" width="28" height="28" alt="" />Kept</a>
-      <a href="https://github.com/AutanMama/kept">GitHub</a>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a href="/" class="brand"><img src="/img/icon.png" width="30" height="30" alt="" />Kept</a>
+        <nav>
+          <a href="#how">How it works</a>
+          <a href="#private">Privacy</a>
+          <a href="https://github.com/AutanMama/kept">GitHub</a>
+        </nav>
+        <button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark">
+          <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+          <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        </button>
+        <a class="btn btn-small" href="https://github.com/AutanMama/kept">Get Kept</a>
+      </div>
     </header>
 
     <main>
-      <section class="wrap intro">
-        <h1>Your CV is on five job sites.<br />Three of them have an old copy.</h1>
-        <p>
-          Kept is a browser extension that remembers which version of your CV each site has, and puts the new one in
-          when you change it.
-        </p>
-        <p class="links">
-          <a class="button" href="https://github.com/AutanMama/kept">Get the code on GitHub</a>
-          <span class="soon">Chrome Web Store: coming soon</span>
-        </p>
-      </section>
-
-      <section class="wrap" aria-label="Try it">
-        <div class="ledger" id="demo">
-          <div class="ledger-head">
-            <div>
-              <p class="file">Zulkiflu-Garba-CV.pdf</p>
-              <p class="muted">Saved this morning</p>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="wrap hero-in">
+          <div class="hero-text">
+            <p class="kicker"><span class="dot" aria-hidden="true"></span>Free browser extension for job seekers</p>
+            <h1>Change your CV once. <br /><span class="blue">Every job site</span> gets the new one.</h1>
+            <p class="lead">
+              Kept remembers which version of your CV each site has, tells you which ones are out of date, and puts the
+              new one in for you. No more uploading the same file five times.
+            </p>
+            <div class="cta">
+              <a class="btn" href="https://github.com/AutanMama/kept">Get the code on GitHub</a>
+              <a class="btn btn-ghost" href="#demo">Try the demo</a>
             </div>
-            <span class="stamp">v4</span>
+            <p class="trust">No account · Nothing leaves your browser · Chrome Web Store soon</p>
           </div>
-          <table>
-            <tbody>
-              <tr data-has="4"><th>Wellfound</th><td class="v"><span class="stamp small">v4</span></td><td class="state">Current</td></tr>
-              <tr data-has="3"><th>Mercor</th><td class="v"><span class="stamp small">v3</span></td><td class="state">1 behind</td></tr>
-              <tr data-has="2"><th>LinkedIn</th><td class="v"><span class="stamp small">v2</span></td><td class="state">2 behind</td></tr>
-              <tr data-has="0"><th>Indeed</th><td class="v"><span class="stamp small empty">none</span></td><td class="state">No CV yet</td></tr>
-              <tr data-has="4"><th>micro1</th><td class="v"><span class="stamp small">v4</span></td><td class="state">Current</td></tr>
-            </tbody>
-          </table>
-          <div class="ledger-foot">
-            <button type="button" id="run">Update all 3</button>
-            <button type="button" id="reset" class="text" hidden>Start again</button>
+
+          <div class="scene" aria-hidden="true">
+            <div class="sheet">
+              <div class="sheet-top">
+                <div class="avatar"></div>
+                <div>
+                  <p class="sheet-name">Zulkiflu Garba</p>
+                  <p class="sheet-role">Full-stack software engineer</p>
+                </div>
+              </div>
+              <p class="sheet-h">Experience</p>
+              <span class="ln w90"></span><span class="ln w75"></span><span class="ln w82"></span>
+              <p class="sheet-h">Skills</p>
+              <span class="ln w60"></span><span class="ln w70"></span>
+              <p class="sheet-h">Education</p>
+              <span class="ln w50"></span>
+              <div class="rubber"><span>v4</span><small>Updated</small></div>
+            </div>
+
+            <ul class="sites">
+              <li><b>Wellfound</b><em class="ok">v4 ✓</em></li>
+              <li><b>Mercor</b><em class="ok">v4 ✓</em></li>
+              <li class="now"><b>LinkedIn</b><em>v2 → v4</em></li>
+              <li><b>Indeed</b><em class="wait">next</em></li>
+            </ul>
           </div>
         </div>
-        <p class="caption">Try it. It's a demo on this page, nothing is uploaded.</p>
       </section>
 
-      <section class="wrap prose">
-        <div>
-          <h2>What it does</h2>
-          <p>
-            Every time you save your CV in Kept it gets the next number: v1, v2, v3. For each job site you add, Kept
-            remembers which number that site has. So when you fix a typo or add a new job, you can see straight away which
-            sites still show the old one.
-          </p>
-          <p>
-            Click <strong>Update all</strong> and Kept opens those sites in the background, waits for each upload box and
-            puts your new CV in, the same as if you had picked the file yourself. Some sites save it straight away. On the
-            rest you press save.
-          </p>
-          <p>
-            Kept already knows the upload pages for Wellfound and Mercor. For other sites it learns the page the first time
-            you put your CV in there.
-          </p>
-        </div>
-        <figure>
-          <picture>
-            <source srcset="/img/dark-home.png" media="(prefers-color-scheme: dark)" />
-            <img
-              src="/img/light-home.png"
-              width="360"
-              height="588"
-              alt="The Kept popup: CV at version 4, three sites behind, and an Update all button."
-            />
-          </picture>
-          <figcaption>The extension itself.</figcaption>
-        </figure>
-      </section>
-
-      <section class="wrap prose single">
-        <h2>What it doesn't do</h2>
-        <ul class="nots">
-          <li>It doesn't send your CV anywhere. It lives in your browser, and there's no account or server.</li>
-          <li>It doesn't log in for you or keep any passwords. It uses the browser you're already signed into.</li>
-          <li>It doesn't press save or submit anything. You stay in charge of what each site gets.</li>
-          <li>It can't see websites you haven't added. It asks for each site one at a time.</li>
+      <!-- Sites it knows -->
+      <section class="works wrap" aria-label="Works with">
+        <p>Works with</p>
+        <ul>
+          <li>Wellfound</li>
+          <li>Mercor</li>
+          <li>LinkedIn</li>
+          <li>Indeed</li>
+          <li>micro1</li>
+          <li>Turing</li>
+          <li>and any site with an upload box</li>
         </ul>
-        <p><a href="/privacy">Privacy policy</a></p>
+      </section>
+
+      <!-- Demo -->
+      <section class="demo-sec" id="demo">
+        <div class="wrap demo-in">
+          <div class="demo-copy">
+            <h2>One click.<br />Every site that's behind.</h2>
+            <p>
+              Press the button and watch. Kept opens each site that has an old copy, waits for its upload box and puts your
+              new CV in, the same as if you had picked the file yourself.
+            </p>
+            <p class="small">This demo runs on this page only. Nothing is uploaded.</p>
+          </div>
+
+          <div class="ledger" id="ledger">
+            <div class="ledger-head">
+              <div class="file-ico" aria-hidden="true"></div>
+              <div class="grow">
+                <p class="file">Zulkiflu-Garba-CV.pdf</p>
+                <p class="muted">Saved this morning</p>
+              </div>
+              <span class="stamp">v4</span>
+            </div>
+            <table>
+              <tbody>
+                <tr data-has="4"><th>Wellfound</th><td class="v"><span class="tag">v4</span></td><td class="state">Current</td></tr>
+                <tr data-has="3"><th>Mercor</th><td class="v"><span class="tag">v3</span></td><td class="state">1 behind</td></tr>
+                <tr data-has="2"><th>LinkedIn</th><td class="v"><span class="tag">v2</span></td><td class="state">2 behind</td></tr>
+                <tr data-has="0"><th>Indeed</th><td class="v"><span class="tag">none</span></td><td class="state">No CV yet</td></tr>
+                <tr data-has="4"><th>micro1</th><td class="v"><span class="tag">v4</span></td><td class="state">Current</td></tr>
+              </tbody>
+            </table>
+            <div class="ledger-foot">
+              <button type="button" id="run">Update all 3</button>
+              <button type="button" id="reset" class="text" hidden>Start again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="how wrap" id="how">
+        <h2>Set up in a minute.</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="viz viz-versions" aria-hidden="true">
+              <span class="tag">v1</span><span class="tag">v2</span><span class="tag">v3</span><span class="stamp">v4</span>
+            </div>
+            <h3>Save your CV</h3>
+            <p>Each time you change it, save it in Kept. It gets the next number, so you always know which copy is newest.</p>
+          </article>
+          <article class="card">
+            <div class="viz viz-ticks" aria-hidden="true">
+              <span class="tick on">Wellfound</span><span class="tick on">Mercor</span><span class="tick">LinkedIn</span>
+            </div>
+            <h3>Tick your sites</h3>
+            <p>Pick the job sites you use from the list, or add any other site straight from its upload page.</p>
+          </article>
+          <article class="card">
+            <div class="viz viz-button" aria-hidden="true"><span class="fake-btn">Update all 3</span></div>
+            <h3>Update all</h3>
+            <p>Whenever your CV changes, one click brings every site up to date. You check each one and press save.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Privacy -->
+      <section class="private" id="private">
+        <div class="wrap private-in">
+          <h2>Your CV stays with you.</h2>
+          <ul>
+            <li><b>No account, no server</b>Your CV lives in your browser. It's never sent to us or anyone else.</li>
+            <li><b>Only sites you choose</b>Kept asks for each job site you add, and can't see any other website.</li>
+            <li><b>No passwords</b>It uses the browser you're already signed into. It never logs in for you.</li>
+            <li><b>You press save</b>Kept puts the file in the box. What gets saved is always your call.</li>
+          </ul>
+          <a href="/privacy">Read the privacy policy</a>
+        </div>
+      </section>
+
+      <!-- Closing -->
+      <section class="end wrap">
+        <h2>Stop uploading the same CV five times.</h2>
+        <a class="btn" href="https://github.com/AutanMama/kept">Get the code on GitHub</a>
       </section>
     </main>
 
-    <footer class="wrap foot">
-      <p>Made in Abuja by <a href="https://naija-tech-hub.vercel.app">Zulkiflu Garba</a>.</p>
-      <p><a href="https://github.com/AutanMama/kept">GitHub</a> · <a href="/privacy">Privacy</a></p>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <p>Made in Abuja by <a href="https://naija-tech-hub.vercel.app">Zulkiflu Garba</a></p>
+        <p><a href="https://github.com/AutanMama/kept">GitHub</a><a href="/privacy">Privacy</a></p>
+      </div>
     </footer>
 
     <script>
-      // The demo on this page: bring every site that's behind up to v4, one at a time.
+      // Demo: bring every site that's behind up to v4, one at a time.
       (() => {
-        const demo = document.getElementById("demo");
+        const box = document.getElementById("ledger");
         const run = document.getElementById("run");
         const reset = document.getElementById("reset");
-        const rows = [...demo.querySelectorAll("tr")];
+        const rows = [...box.querySelectorAll("tr")];
         const start = rows.map((r) => r.innerHTML);
         const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const wait = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms));
@@ -132,9 +211,9 @@
             row.classList.add("busy");
             row.querySelector(".state").textContent = "Opening the page…";
             await wait(650);
-            row.querySelector(".state").textContent = "In the upload box";
+            row.querySelector(".state").textContent = "Putting v4 in…";
             await wait(550);
-            row.querySelector(".v").innerHTML = '<span class="stamp small">v4</span>';
+            row.querySelector(".v").innerHTML = '<span class="tag">v4</span>';
             row.querySelector(".state").textContent = "Current";
             row.classList.remove("busy");
             row.classList.add("done");
@@ -153,6 +232,16 @@
           reset.hidden = true;
         });
       })();
+    </script>
+
+    <script>
+      // Light/dark switch: flips whatever is showing now and remembers the choice.
+      document.querySelector(".theme").addEventListener("click", () => {
+        const root = document.documentElement;
+        const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = dark ? "light" : "dark";
+        try { localStorage.setItem("kept-theme", root.dataset.theme); } catch {}
+      });
     </script>
   </body>
 </html>
