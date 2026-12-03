@@ -32,6 +32,11 @@ def update_all(p):
     added=up.evaluate("async()=>(await chrome.storage.local.get('sites')).sites.map(s=>s.name+'|'+s.version+'|'+s.url)")
     check(sorted(added)==["Mercor|0|https://work.mercor.com/profile?tab=resume","Wellfound|0|https://wellfound.com/profile/edit/resume"],f"site picker adds ticked sites {added}")
     up.screenshot(path=f"{SHOTS}/setup-after-pick.png",full_page=True)
+    # Adding more sites later, from the popup's "+ Add sites" (the page that went blank before)
+    more=ctx.new_page(); more.goto(base+"/upload.html#sites"); more.get_by_role("checkbox",name="Indeed").check()
+    more.get_by_role("button",name="Add 1 site").click()
+    expect(more.get_by_text("1 site added")).to_be_visible(); check(more.get_by_role("button",name="Update all 3 now").is_visible(),"add sites later shows Update all")
+    more.screenshot(path=f"{SHOTS}/setup-added-later.png",full_page=True); more.close()
     up.evaluate("""async()=>{const L='http://localhost:8765/';const mk=(id,name,url,host)=>({id,name,url,host,version:0,updatedAt:null});
       await chrome.storage.local.set({sites:[mk('a','Plain',L+'plain.html','localhost'),mk('b','Hidden',L+'hidden.html','localhost'),
         mk('c','Drop only',L+'droponly.html','localhost'),mk('d','No box',L+'nobox.html','localhost'),

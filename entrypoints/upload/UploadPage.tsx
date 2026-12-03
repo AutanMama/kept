@@ -11,7 +11,7 @@ const MAX_BYTES = 10 * 1024 * 1024;
 const ACCEPT = ".pdf,.doc,.docx";
 const OK_TYPE = /\.(pdf|docx?)$/i;
 
-type Step = "pick" | "saved" | "sites" | "started";
+type Step = "pick" | "saved" | "sites" | "added" | "started";
 
 const primary =
   "rounded-sm bg-stamp px-4 py-2.5 text-sm font-semibold text-on-stamp hover:brightness-95 disabled:opacity-40";
@@ -23,6 +23,7 @@ export default function UploadPage() {
   const sites = useStored(sitesItem);
   const [step, setStep] = useState<Step>(location.hash === "#sites" ? "sites" : "pick");
   const [saved, setSaved] = useState<CvVersion | null>(null);
+  const [addedCount, setAddedCount] = useState(0);
 
   if (!versions || !sites) return null;
   const latest = versions.at(-1);
@@ -75,13 +76,39 @@ export default function UploadPage() {
           <p className="mt-3 mb-7 max-w-[460px] text-[15px] leading-relaxed text-muted">
             Tick the job sites you use. Kept will keep each one up to date.
           </p>
-          <SitePicker sites={sites} onAdded={() => setStep(latest ? "saved" : "pick")} />
+          <SitePicker
+            sites={sites}
+            onAdded={(count) => {
+              setAddedCount(count);
+              setStep(latest ? "added" : "pick");
+            }}
+          />
           {sites.length > 0 && (
             <button type="button" className={`${secondary} mt-3`} onClick={() => window.close()}>
               Close
             </button>
           )}
         </section>
+      )}
+
+      {step === "added" && latest && (
+        <Card>
+          <Title>{addedCount === 1 ? "1 site added" : `${addedCount} sites added`}</Title>
+          <p className="mt-4 text-[15px] leading-relaxed">
+            {behind === 1 ? "1 site doesn't" : `${behind} sites don't`} have v{latest.v} yet. Kept can open them and put it in
+            for you.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            {behind > 0 && (
+              <button type="button" className={primary} onClick={updateAll}>
+                Update all {behind} now
+              </button>
+            )}
+            <button type="button" className={secondary} onClick={() => window.close()}>
+              Later
+            </button>
+          </div>
+        </Card>
       )}
 
       {step === "started" && (
