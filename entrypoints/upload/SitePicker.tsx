@@ -45,12 +45,12 @@ export default function SitePicker({ sites, onAdded }: { sites: Site[]; onAdded:
                 />
                 <span className="flex-1">
                   <span className="block font-medium">{c.name}</span>
-                  <span className="block font-mono text-xs text-muted">
+                  <span className="block text-xs text-muted">
                     {c.host}
                     {c.note && ` · ${c.note}`}
                   </span>
                 </span>
-                {isAdded && <span className="font-mono text-xs text-muted">added</span>}
+                {isAdded && <span className="text-xs text-muted">added</span>}
               </label>
             </li>
           );

@@ -33,7 +33,7 @@ export default function History({ versions, onBack }: { versions: CvVersion[]; o
             <Stamp v={cv.v} muted={cv.v !== latest} small />
             <div className="min-w-0 flex-1">
               <p className="truncate font-medium">{cv.name}</p>
-              <p className="mt-0.5 font-mono text-xs text-muted">
+              <p className="mt-0.5 text-xs text-muted">
                 {shortDate(cv.savedAt)} · {fileSize(cv.size)}
               </p>
             </div>
@@ -46,7 +46,7 @@ export default function History({ versions, onBack }: { versions: CvVersion[]; o
                 Download
               </button>
             ) : (
-              <span className="font-mono text-xs text-muted">file removed</span>
+              <span className="text-xs text-muted">file removed</span>
             )}
           </li>
         ))}

@@ -60,7 +60,7 @@ export default function RunPanel({ run, sites, latest }: { run: Run; sites: Site
 }
 
 function RunStatus({ item, saved, v }: { item: RunItem; saved: boolean; v: number }) {
-  const line = "mt-0.5 block font-mono text-xs";
+  const line = "mt-0.5 block text-[13px]";
   if (saved)
     return (
       <span className={`${line} flex items-center gap-1.5 text-ink`}>

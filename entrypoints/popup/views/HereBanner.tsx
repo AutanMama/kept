@@ -51,7 +51,7 @@ export default function HereBanner({
       <>
         <p className="leading-relaxed">
           <span className="font-semibold">v{latest.v} should now be in the upload box.</span> Check the page shows{" "}
-          <span className="font-mono text-[13px]">{latest.name}</span>, then save it on {site.name}.
+          <span className="text-[13px]">{latest.name}</span>, then save it on {site.name}.
         </p>
         <div className="mt-3 flex gap-2">
           <Button variant="stamp" onClick={saved}>

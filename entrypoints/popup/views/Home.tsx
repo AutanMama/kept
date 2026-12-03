@@ -61,7 +61,7 @@ export default function Home({ latest, sites, here, tab, waiting, run, onAdd, on
         <DocIcon />
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold">{latest.name}</p>
-          <p className="mt-0.5 font-mono text-xs text-muted">
+          <p className="mt-0.5 text-xs text-muted">
             saved {shortDate(latest.savedAt)} · {fileSize(latest.size)}
           </p>
         </div>
@@ -77,9 +77,11 @@ export default function Home({ latest, sites, here, tab, waiting, run, onAdd, on
       {!showRun && (
         <>
           <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
-            <p className="font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">
+            <p className="text-[13px] font-semibold">
               Your sites
-              {sites.length > 0 && ` · ${behind === 0 ? "all current" : `${behind} behind`}`}
+              {sites.length > 0 && (
+                <span className="font-normal text-muted"> · {behind === 0 ? "all current" : `${behind} behind`}</span>
+              )}
             </p>
             {behind > 0 && (
               <Button
@@ -100,7 +102,7 @@ export default function Home({ latest, sites, here, tab, waiting, run, onAdd, on
               Click Add sites and tick the job sites where you keep your CV.
             </p>
           ) : (
-            <ul className="max-h-[260px] overflow-y-auto">
+            <ul className="max-h-[330px] overflow-y-auto">
               {rows.map(({ site, status, inBox }) => (
                 <li
                   key={site.id}
@@ -108,18 +110,18 @@ export default function Home({ latest, sites, here, tab, waiting, run, onAdd, on
                 >
                   <button type="button" onClick={() => onSite(site.id)} className="min-w-0 flex-1 text-left">
                     <span className="block truncate font-medium">{site.name}</span>
-                    <span className={`mt-0.5 block font-mono text-xs ${status.behind ? "text-stamp" : "text-muted"}`}>
+                    <span className={`mt-0.5 block text-[13px] ${status.behind ? "text-stamp" : "text-muted"}`}>
                       {inBox ? `v${latest.v} in the box · not saved yet` : status.text}
                     </span>
                   </button>
                   {site.id === here?.id ? (
-                    <span className="font-mono text-xs text-muted">this tab</span>
+                    <span className="text-xs text-muted">this tab</span>
                   ) : inBox ? (
                     <Button onClick={() => markSaved(site.id, latest.v)}>I saved it</Button>
                   ) : status.behind ? (
                     <Button onClick={() => openAndClose(site.url)}>Open</Button>
                   ) : (
-                    <span className="flex items-center gap-1.5 font-mono text-xs font-medium">
+                    <span className="flex items-center gap-1.5 text-xs font-medium">
                       <CheckIcon /> Current
                     </span>
                   )}

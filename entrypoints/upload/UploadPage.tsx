@@ -68,7 +68,7 @@ export default function UploadPage() {
       {step === "sites" && (
         <section className="mt-8">
           {saved && (
-            <p className="mb-6 flex items-center gap-2.5 font-mono text-[13px] text-muted">
+            <p className="mb-6 flex items-center gap-2.5 text-[13px] text-muted">
               <Stamp v={saved.v} small /> {saved.name} saved
             </p>
           )}
@@ -173,7 +173,7 @@ function Picker({ latest, onSaved }: { latest: CvVersion | undefined; onSaved: (
         <button type="button" onClick={() => input.current?.click()} className={`${primary} mt-3`}>
           Choose a file
         </button>
-        <p className="mt-5 font-mono text-xs text-muted">PDF or Word · up to 10 MB · stays in this browser</p>
+        <p className="mt-5 text-xs text-muted">PDF or Word · up to 10 MB · stays in this browser</p>
         <input
           ref={input}
           type="file"
@@ -203,7 +203,7 @@ const Title = ({ children }: { children: ReactNode }) => (
   <h1 className="mt-5 text-[28px] leading-tight font-bold tracking-[-0.03em] first:mt-0">{children}</h1>
 );
 const Meta = ({ cv }: { cv: CvVersion }) => (
-  <p className="mt-3 font-mono text-[13px] text-muted">
+  <p className="mt-3 text-[13px] text-muted">
     {cv.name} · {fileSize(cv.size)} · {shortDate(cv.savedAt)}
   </p>
 );

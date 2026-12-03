@@ -13,21 +13,21 @@
 | surface | #F2F3F5 | #1B1E22 | Page behind cards |
 | line | #DCDFE4 | #2C3036 | Dividers |
 | muted | #5D636B | #9AA1AA | Dates, versions, hints |
-| stamp | #D9381E | #FF5A3C | The one accent: what needs attention + main action |
-| stamp-soft | #FBE9E5 | — | Behind rows on hover |
-| error | #9A1B0E | — | Always with an icon and words |
+| stamp | #1F3FBF | #8EA2FF | The one accent (stamp blue): what needs attention + main action |
+| stamp-soft | #E9EDFB | #1A2142 | Behind rows on hover |
+| error | #B42318 | #FF8A7A | Always with an icon and words |
 
 ## Type
 
-One family: **IBM Plex Sans** (UI) + **IBM Plex Mono** (versions, dates, sizes).
+**IBM Plex Sans** for everything. **IBM Plex Mono** only inside the version stamp (`v12`).
 
 - Title 700 · Heading 600 · Body 400 at 14–15px · Mono 12–13px
 - Nothing smaller than 12px.
 
 ## Rules
 
-- **Accent:** stamp red means "needs your attention". Never decoration.
+- **Accent:** stamp blue means "needs your attention". Never decoration. (Changed from red-orange on 3 Dec 2026: too close to another brand's colour.)
 - **Shape:** 4px corners, 1px lines. No gradients, glass, blobs or big shadows.
 - **Words:** short and plain. "Behind by 3 versions", not "Sync status: outdated".
-- **Numbers:** every version, date and size in mono, like a document stamp.
-- **Mark:** the version stamp — a red outlined box with the version, e.g. `v12`.
+- **Labels:** sentence case, normal weight. No small capitals, no letter-spaced mono labels.
+- **Mark:** the version stamp — a blue outlined box with the version, e.g. `v12`.

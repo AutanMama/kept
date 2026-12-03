@@ -36,7 +36,7 @@ export function Button({ variant = "ghost", className = "", ...props }: ButtonPr
 
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="px-4 pt-4 pb-2 font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">{children}</p>
+    <p className="px-4 pt-4 pb-2 text-[13px] font-semibold">{children}</p>
   );
 }
 
@@ -104,5 +104,5 @@ export function BackHeader({ title, onBack }: { title: string; onBack: () => voi
 }
 
 export function Footer() {
-  return <p className="border-t border-line px-4 py-3 font-mono text-xs text-muted">Nothing leaves your browser.</p>;
+  return <p className="border-t border-line px-4 py-3 text-xs text-muted">Nothing leaves your browser.</p>;
 }

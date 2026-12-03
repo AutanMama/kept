@@ -38,7 +38,7 @@ export default function AddSite({ tab, onDone }: { tab: Tab | undefined; onDone:
             onChange={(e) => setName(e.target.value)}
           />
         </label>
-        <p className="mt-3 font-mono text-xs break-all text-muted">{url}</p>
+        <p className="mt-3 text-xs break-all text-muted">{url}</p>
         <p className="mt-3 text-[13px] leading-snug text-muted">
           Add it from the page where the site asks for your CV. Your browser will ask to let Kept work on this site.
         </p>

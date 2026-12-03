@@ -7,7 +7,7 @@
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 
 /*
-  Brand tokens (see brand/BRAND.md). Ink and paper, one accent: stamp red.
+  Brand tokens (see brand/BRAND.md). Ink and paper, one accent: stamp blue.
   Stamp only marks what needs attention and the main action.
 */
 @theme {
@@ -33,10 +33,10 @@
   --surface: #f2f3f5;
   --line: #dcdfe4;
   --muted: #5d636b;
-  --stamp: #d9381e;
-  --stamp-soft: #fbe9e5;
+  --stamp: #1f3fbf;
+  --stamp-soft: #e9edfb;
   --on-stamp: #ffffff;
-  --error: #9a1b0e;
+  --error: #b42318;
   color-scheme: light;
 }
 
@@ -47,10 +47,10 @@
     --surface: #1b1e22;
     --line: #2c3036;
     --muted: #9aa1aa;
-    --stamp: #ff5a3c;
-    --stamp-soft: #2a1714;
-    --on-stamp: #16181b;
-    --error: #ff8a76;
+    --stamp: #8ea2ff;
+    --stamp-soft: #1a2142;
+    --on-stamp: #0e1330;
+    --error: #ff8a7a;
     color-scheme: dark;
   }
 }
